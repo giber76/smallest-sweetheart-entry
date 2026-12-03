@@ -9,5 +9,5 @@ N=lambda s:[x for x in W(s) if x[0].isupper()]
 r=[]
 for t in d['history']:
  if t[0]=='u'and any(x.lower() in w for x in W(t[6:])if len(x)>2):r+=N(t[6:])
-s=d['name']+', '+L[L.index(d['mood'])+1]+'! '+(' '.join(r)+' 'if r else '')+"i'm here."
+s=d['name']+', '+L[L.index(d['mood'])+1]+'! '+(' '.join(dict.fromkeys(r))+' 'if r else '')+"i'm here."
 json.dump({'reply':s,'remember':N(m)},open('/output/'+f[:-2]+'out','w'))
